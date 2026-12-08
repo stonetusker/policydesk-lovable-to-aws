@@ -1,0 +1,37 @@
+# infra/Caddyfile
+# Replace policydesk.example.com with your actual demo subdomain.
+# Proxies ONLY named Supabase API routes to local Envoy gateway; keeps Studio unreachable externally.
+
+policydesk.example.com {
+    encode zstd gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+
+    handle /auth/* {
+        reverse_proxy 127.0.0.1:8000
+    }
+
+    handle /rest/* {
+        reverse_proxy 127.0.0.1:8000
+    }
+
+    handle /storage/* {
+        reverse_proxy 127.0.0.1:8000
+    }
+
+    handle /functions/* {
+        reverse_proxy 127.0.0.1:8000
+    }
+
+    # Serve React + TypeScript SPA with fallback so direct reload on Screen 3 never 404s
+    handle {
+        root * /srv/policydesk
+        try_files {path} /index.html
+        file_server
+    }
+}

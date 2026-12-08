@@ -1,0 +1,7 @@
+BEACON BETA ACCEPTABLE USE POLICY
+Effective Date: May 10, 2026
+
+Applies to: Beacon Beta employees and contractors.
+1. Company accounts must use multi-factor authentication at all times.
+2. Confidential company documents must not be pasted into unapproved consumer AI tools.
+3. Violations may result in disciplinary review by management.

@@ -1,0 +1,14 @@
+# infra/docker-compose.localhost.yml
+# Add to COMPOSE_FILE in .env (e.g. COMPOSE_FILE=docker-compose.yml:infra/docker-compose.localhost.yml)
+# Uses YAML !override so Docker Compose replaces—rather than appends to—default 0.0.0.0 bindings.
+# Verify exact service names (api-gw vs kong, supavisor vs db) in your pinned self-hosted/v* tag.
+
+services:
+  api-gw:
+    ports: !override
+      - "127.0.0.1:${API_GW_HTTP_PORT:-8000}:8000"
+
+  supavisor:
+    ports: !override
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POOLER_PROXY_PORT_TRANSACTION:-6543}:6543"
